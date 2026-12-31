@@ -1,0 +1,31 @@
+{
+    "name": "Censor Words",
+    "version": "1.0",
+    "description": "Censors specific words on web pages",
+    "permissions": [
+        "activeTab",
+        "storage"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Censor Words"
+    },
+    "manifest_version": 3,
+    "options_page": "options.html"
+}

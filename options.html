@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Options</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 10px;
+            padding: 5px;
+            background: #ffffff;
+            width: 300px;
+        }
+
+        textarea {
+            width: 100%;
+        }
+
+        button {
+            margin-top: 5px;
+            cursor: pointer;
+        }
+
+
+        .popup_window {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .editReplacement_window {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            background: white;
+            padding: 20px;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        /* Hide the default square checkbox */
+        .toggle input {
+            display: none;
+        }
+
+        /* Create the pill-shaped track */
+        .slider {
+            width: 44px;
+            height: 24px;
+            background-color: #ccc;
+            border-radius: 24px;
+            position: relative;
+            transition: background-color 0.2s;
+        }
+
+        /* Create the sliding circle */
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            top: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.2s;
+        }
+
+        /* Change color and slide circle when checked */
+        .toggle input:checked+.slider {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        /* Change the Dark mode text color when checked */
+        .dark {
+            color: white;
+        }
+        /* Change the Replacement words text color */
+        .dark label {
+            color: rgb(0, 0, 0);
+        }
+    
+
+        .toggle input:checked+.slider::before {
+            transform: translateX(20px);
+        }
+    </style>
+</head>
+
+<body>
+    <button id="editReplacement" type="button">Edit Replacement Words</button>
+    <div id="editReplacement_window" class="editReplacement_window">
+        <label for="replacementWords">Replacement words:</label>
+        <textarea id="replacementWords" rows="10" placeholder="Enter words"></textarea>
+        <button id="save" type="button">Save</button>
+        <div id="saved_popup" class="popup_window">
+            <p> Settings saved</p>
+            <button id="close_saved">Close</button>
+        </div>
+        <button id="restore_default" type="button">Restore Defaults</button>
+        <div id="restored_popup" class="popup_window">
+            <p>Defaults restored</p>
+            <button id="close_restored">Close</button>
+        </div>
+        <button id="close_editReplacement">Close</button>
+    </div>
+    <label class="toggle">
+        <input type="checkbox" role="switch">
+        <span class="slider"></span>
+        Dark mode
+    </label>
+    <div id="status"></div>
+    <script src="options.js"></script>
+</body>
+
+</html>
